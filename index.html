@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Love Poems | Eternal Verse Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fef9f0 0%, #fff4e8 100%);
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Playfair Display', 'Georgia', serif;
+            color: #2c1a12;
+            line-height: 1.4;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+        }
+
+        /* elegant container */
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* header area with delicate romance */
+        .poetic-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .poetic-header h1 {
+            font-size: 4rem;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #b5452c, #d46b4a, #aa3e28);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 12px rgba(181, 69, 44, 0.08);
+            font-family: 'Playfair Display', 'Georgia', serif;
+        }
+
+        .poetic-header .sub {
+            font-size: 1.15rem;
+            color: #b97f6e;
+            border-top: 1px solid #f0dfcf;
+            display: inline-block;
+            padding-top: 0.7rem;
+            margin-top: 0.8rem;
+            font-style: italic;
+            letter-spacing: 0.3px;
+        }
+
+        /* dashboard description */
+        .dashboard-intro {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 2.8rem auto;
+            background: rgba(255, 245, 235, 0.7);
+            backdrop-filter: blur(2px);
+            padding: 1rem 1.8rem;
+            border-radius: 60px;
+            border: 1px solid #ffe3d4;
+            color: #6b3e2c;
+            font-weight: 450;
+        }
+
+        /* poem grid — elegant masonry-like cards */
+        .poems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 2rem;
+            margin: 2.5rem 0 3rem;
+        }
+
+        /* poem card — soft romantic vibe */
+        .poem-card {
+            background: #ffffffec;
+            border-radius: 2rem;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 12px 24px -12px rgba(90, 40, 20, 0.12);
+            border: 1px solid #ffe3d4;
+            backdrop-filter: blur(1px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .poem-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 28px 32px -18px rgba(140, 70, 40, 0.25);
+            border-color: #f8cfbc;
+            background: #fffaf7;
+        }
+
+        /* romantic accent: heart line */
+        .card-head {
+            padding: 1.6rem 1.8rem 0.8rem 1.8rem;
+            border-bottom: 2px dotted #ffdad0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .poem-number {
+            font-size: 1.9rem;
+            font-weight: 500;
+            font-family: monospace;
+            color: #e7b2a0;
+            letter-spacing: -0.5px;
+        }
+
+        .poem-icon {
+            font-size: 1.8rem;
+            opacity: 0.7;
+            transition: 0.2s;
+        }
+
+        .poem-card:hover .poem-icon {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .poem-title {
+            font-size: 1.65rem;
+            font-weight: 600;
+            margin: 0.75rem 1.8rem 0.3rem 1.8rem;
+            font-family: 'Playfair Display', 'Georgia', serif;
+            color: #9c3f28;
+            letter-spacing: -0.2px;
+            line-height: 1.3;
+        }
+
+        .poem-excerpt {
+            margin: 0.3rem 1.8rem 1.2rem 1.8rem;
+            color: #7a5342;
+            font-size: 0.9rem;
+            font-style: normal;
+            border-left: 2px solid #fad8cc;
+            padding-left: 0.8rem;
+            opacity: 0.85;
+            font-weight: 450;
+        }
+
+        .read-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fef2ea;
+            margin: 0.2rem 1.8rem 1.6rem 1.8rem;
+            padding: 0.65rem 1.2rem;
+            border-radius: 3rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #bc5a3e;
+            transition: all 0.25s;
+            border: 1px solid #ffdbce;
+            width: fit-content;
+        }
+
+        .read-link:hover {
+            background: #ffded0;
+            color: #962e14;
+            border-color: #e7aa92;
+            gap: 12px;
+            padding-right: 1.5rem;
+        }
+
+        /* footer love note */
+        .footer-note {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 1.8rem 1rem;
+            border-top: 1px solid #fadecf;
+            color: #b87b64;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-note span {
+            font-size: 1rem;
+            display: inline-block;
+            animation: gentlePulse 1.8s infinite;
+        }
+
+        @keyframes gentlePulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.08); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.7; }
+        }
+
+        /* poem detail pages (embedded) — crisp reading */
+        .poem-detail {
+            display: none;
+            max-width: 780px;
+            margin: 1rem auto 3rem auto;
+            background: #fffffef2;
+            border-radius: 2.4rem;
+            padding: 2.2rem 2rem;
+            box-shadow: 0 20px 40px -20px rgba(0,0,0,0.1);
+            border: 1px solid #ffefe6;
+        }
+
+        .poem-detail.active-detail {
+            display: block;
+            animation: fadeSlide 0.4s ease;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(12px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: none;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #bc5a3e;
+            cursor: pointer;
+            margin-bottom: 1.8rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 40px;
+            transition: all 0.2s;
+        }
+
+        .back-link:hover {
+            background: #fff0e8;
+            color: #8e3b22;
+        }
+
+        .detail-title {
+            font-size: 2.6rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            color: #a3432a;
+            margin-bottom: 0.25rem;
+            line-height: 1.2;
+        }
+
+        .detail-sub {
+            border-left: 4px solid #f5c7b7;
+            padding-left: 1.2rem;
+            margin: 0.5rem 0 1.6rem 0;
+            color: #b57159;
+            font-style: italic;
+        }
+
+        .poem-verse {
+            font-size: 1.12rem;
+            line-height: 1.7;
+            color: #2e241f;
+            white-space: pre-line;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: #fffbf8;
+            padding: 1.2rem;
+            border-radius: 1.2rem;
+            margin: 1rem 0 1rem 0;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, #ffd9cc, transparent);
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem;
+            }
+            .poetic-header h1 {
+                font-size: 2.5rem;
+            }
+            .poem-title {
+                font-size: 1.4rem;
+            }
+            .detail-title {
+                font-size: 2rem;
+            }
+        }
+
+        .hidden-dashboard {
+            display: none;
+        }
+
+        button {
+            background: none;
+            border: none;
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard" id="dashboardRoot">
+    <!-- main dashboard view (index) -->
+    <div id="mainDashboard">
+        <div class="poetic-header">
+            <h1>✦ Love Poems ✦</h1>
+            <div class="sub">a treasury of devotion, whispered in verse</div>
+        </div>
+        <div class="dashboard-intro">
+            ❥ 10 timeless love poems — each heart carries a story. <br> Click any title to immerse yourself.
+        </div>
+
+        <div class="poems-grid" id="poemsGridContainer"></div>
+
+        <div class="footer-note">
+            <span>❤︎</span> every syllable, a tender touch · <span>❤︎</span>
+            <br> “where there is love, there is poetry”
+        </div>
+    </div>
+
+    <!-- dynamic container for poem detail page (replaces dashboard when a poem is opened) -->
+    <div id="poemDetailContainer" style="display: none;"></div>
+</div>
+
+<script>
+    // ---------- 10 original love poems with unique content ----------
+    const poems = [
+        {
+            id: 1,
+            title: "Eternal Tide",
+            excerpt: "Like the moon commands the sea, your name pulls tides inside of me.",
+            fullText: `Like the moon commands the sea,
+your name pulls tides inside of me.
+Each wave, a whisper of your grace,
+each shore I find your gentle face.
+The stars dissolve in morning's light,
+but you remain — my endless night's bright secret.`
+        },
+        {
+            id: 2,
+            title: "The Silk of Your Voice",
+            excerpt: "Your voice unwinds the knots of day, a melody where lost things stay.",
+            fullText: `Your voice unwinds the knots of day,
+a melody where lost things stay.
+Soft as silk, yet fierce as gold,
+a story that the heavens hold.
+When silence weighs on hollow ears,
+your echo pulls me past all fears.`
+        },
+        {
+            id: 3,
+            title: "Ink & Petal",
+            excerpt: "I wrote your name on every leaf, now autumn keeps my gentle grief.",
+            fullText: `I wrote your name on every leaf,
+now autumn keeps my gentle grief.
+But spring returns with laughing rain,
+and writes your name on me again.
+So I'll be paper, you'll be rhyme,
+a love that burns through endless time.`
+        },
+        {
+            id: 4,
+            title: "Beneath the Same Moon",
+            excerpt: "Though oceans twist between our hands, the moon conspires with distant lands.",
+            fullText: `Though oceans twist between our hands,
+the moon conspires with distant lands.
+It pours the same silver delight
+upon your window, mine tonight.
+So if you feel a sudden glow,
+it's me, confessing all I owe.`
+        },
+        {
+            id: 5,
+            title: "Linger, My Light",
+            excerpt: "Don't go just yet, the dusk is kind — a love like ours is not defined.",
+            fullText: `Don't go just yet, the dusk is kind —
+a love like ours is not defined.
+The shadows dance, but so do we,
+a quiet, sacred mystery.
+Stay till the stars forget their place,
+and I will draw your collarbone with grace.`
+        },
+        {
+            id: 6,
+            title: "The Recipe of Us",
+            excerpt: "Take two hearts, a pinch of fire, add clumsy truth and wild desire.",
+            fullText: `Take two hearts, a pinch of fire,
+add clumsy truth and wild desire.
+Stir with laughter, knead with tears,
+ferment across the sleepless years.
+At last, you'll taste a heaven deep —
+a love too honest, bold to keep.`
+        },
+        {
+            id: 7,
+            title: "Sonnet of Small Things",
+            excerpt: "Your morning yawn, the coffee steam — you are the poem inside my dream.",
+            fullText: `Your morning yawn, the coffee steam,
+you are the poem inside my dream.
+The way you fold a paper note,
+the freckles on your summer coat.
+In every small and fragile thing,
+eternity begins to sing.`
+        },
+        {
+            id: 8,
+            title: "Ember & Ivory",
+            excerpt: "You are the ember, I'm the ash — together, something bold and brash.",
+            fullText: `You are the ember, I'm the ash —
+together, something bold and brash.
+We burn in colours no one sees,
+defying every gentle breeze.
+Let winter come with frozen scorn,
+we'll make a summer to be born.`
+        },
+        {
+            id: 9,
+            title: "The Unspoken Vow",
+            excerpt: "Not every vow requires a sound; my silence knows where you are found.",
+            fullText: `Not every vow requires a sound;
+my silence knows where you are found.
+Your pulse, a lexicon of trust,
+my fingers memorize your dust.
+And if the world becomes undone,
+I'll love you past the fading sun.`
+        },
+        {
+            id: 10,
+            title: "Love's Cartography",
+            excerpt: "You drew the rivers on my chest, and turned my chaos into rest.",
+            fullText: `You drew the rivers on my chest,
+and turned my chaos into rest.
+Each breath a latitude, a line,
+your fingerprints become my shrine.
+So take this map of thorn and bloom —
+I'll be your home inside the gloom.`
+        }
+    ];
+
+    // DOM elements
+    const dashboardDiv = document.getElementById('mainDashboard');
+    const detailContainer = document.getElementById('poemDetailContainer');
+    const poemsGridContainer = document.getElementById('poemsGridContainer');
+
+    // Helper: render main dashboard (index)
+    function renderDashboard() {
+        if (!poemsGridContainer) return;
+        poemsGridContainer.innerHTML = '';
+        poems.forEach(poem => {
+            const card = document.createElement('div');
+            card.className = 'poem-card';
+            // decorative heart icon per poem (little variation)
+            const iconSet = ['🌹', '🌙', '✨', '💌', '🌸', '🍃', '💖', '🕊️', '⭐', '🌺'];
+            const icon = iconSet[(poem.id - 1) % iconSet.length];
+            card.innerHTML = `
+                <div class="card-head">
+                    <span class="poem-number">#${poem.id.toString().padStart(2, '0')}</span>
+                    <span class="poem-icon">${icon}</span>
+                </div>
+                <div class="poem-title">${escapeHtml(poem.title)}</div>
+                <div class="poem-excerpt">“ ${escapeHtml(poem.excerpt)} ”</div>
+                <a href="#" class="read-link" data-id="${poem.id}">
+                    read poem &nbsp;→
+                </a>
+            `;
+            poemsGridContainer.appendChild(card);
+        });
+
+        // Attach event listeners to all "read poem" links
+        document.querySelectorAll('.read-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const poemId = parseInt(link.getAttribute('data-id'));
+                showPoemDetail(poemId);
+            });
+        });
+    }
+
+    // Helper: HTML escape (safe for excerpts and titles)
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // Show poem detail: hide dashboard, show detail container with selected poem content
+    function showPoemDetail(poemId) {
+        const poem = poems.find(p => p.id === poemId);
+        if (!poem) return;
+
+        // build detail view HTML
+        const detailHtml = `
+            <div class="poem-detail active-detail" id="activePoemDetail">
+                <button class="back-link" id="backToDashboardBtn" aria-label="Back to dashboard">
+                    ← back to all poems
+                </button>
+                <div class="detail-title">${escapeHtml(poem.title)}</div>
+                <div class="detail-sub">a love poem · verse ${poem.id}</div>
+                <div class="poem-verse">${escapeHtml(poem.fullText).replace(/\n/g, '<br>')}</div>
+                <hr>
+                <div style="font-size:0.85rem; text-align:center; color:#c9937c;">— every heart finds its echo —</div>
+            </div>
+        `;
+
+        // set detail container html and display
+        detailContainer.innerHTML = detailHtml;
+        detailContainer.style.display = 'block';
+        dashboardDiv.classList.add('hidden-dashboard');  // hide main dashboard
+        dashboardDiv.style.display = 'none';
+
+        // attach back button listener
+        const backBtn = document.getElementById('backToDashboardBtn');
+        if (backBtn) {
+            backBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                goBackToDashboard();
+            });
+        }
+
+        // optional: add keyboard or history? simple but elegant
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goBackToDashboard() {
+        // restore dashboard visibility
+        dashboardDiv.style.display = 'block';
+        dashboardDiv.classList.remove('hidden-dashboard');
+        detailContainer.style.display = 'none';
+        detailContainer.innerHTML = '';
+        // re-center view
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        // optional: re-trigger any if needed but dashboard is intact already
+        // however we must ensure that if any dynamic links lose listeners? they persist because renderDashboard keeps fresh grid.
+        // Poetic touch: ensure grid links still work — but the grid was already rendered; after back, we don't re-render.
+        // but there's a tiny nuance: when we show dashboard first time it's rendered. If someone goes back and forth multiple times the grid is already there, event listeners were attached on initial load.
+        // However if we ever modify DOM after navigation not needed. But safety: guarantee listeners for read-link exist after back? they were attached during page load, and they point to showPoemDetail again. That's fine.
+        // But what if we re-render later after something? not needed; but for future calls we ensure they exist.
+        // double-check that after going back the grid links still work: they do because we never remove dash's children except when we display hidden? no, the dashboardDiv children remain same.
+        // Perfect.
+    }
+
+    // also handle direct anchor "fragment" optional? but not needed, clean dashboard experience.
+    // ensure on page load we render dashboard and also support navigation via browser back? but we do simple pushState? not necessary for this. But we can add optional hashchange if needed, but it's fine.
+    // For a completely seamless "online css" and functionality we also manage responsive design.
+    // Edge case: if someone reloads while detail is open? we don't store state. Always starts clean dashboard.
+    // On load, show dashboard, render poems
+
+    function init() {
+        renderDashboard();
+        // ensure dashboard visible and detail hidden
+        dashboardDiv.style.display = 'block';
+        dashboardDiv.classList.remove('hidden-dashboard');
+        detailContainer.style.display = 'none';
+        detailContainer.innerHTML = '';
+    }
+
+    init();
+</script>
+</body>
+</html>
